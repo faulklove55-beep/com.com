@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจองห้องคอมพิวเตอร์ | Computer Room Booking</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="ระบบจองห้องคอมพิวเตอร์แบบล้ำสมัย สำหรับนักศึกษาและบุคลากร">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo"><i class="fa-solid fa-desktop"></i> โนวา คอมพลาส (Nova ComPlus)</h1>
+            <ul class="nav-links">
+                <li><a href="#" class="active">หน้าแรก</a></li>
+                <li><a href="#rooms">ห้องคอมพิวเตอร์</a></li>
+                <li><a href="#my-bookings">การจองของฉัน</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h2 class="hero-title">จองห้องคอมพิวเตอร์<br><span>แบบล้ำสมัย</span></h2>
+            <p class="hero-subtitle">เลือกระบบปฏิบัติการและสเปคที่คุณต้องการ เพื่อประสบการณ์การทำงานและเรียนรู้ที่ดีที่สุด</p>
+            <a href="#booking-section" class="btn btn-primary">เริ่มการจองเลย <i class="fa-solid fa-arrow-right"></i></a>
+        </header>
+
+        <section id="rooms" class="room-showcase">
+            <h3 class="section-badge">ห้องที่ให้บริการ</h3>
+            <div class="room-grid" id="roomGrid">
+                <!-- Room Cards will be injected by JS -->
+            </div>
+        </section>
+
+        <section id="booking-section" class="booking-section">
+            <div class="booking-card glass-panel">
+                <h3><i class="fa-regular fa-calendar-check"></i> ทำรายการจอง</h3>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="roomSelect">เลือกห้อง / Select Room</label>
+                        <select id="roomSelect" required>
+                            <option value="">-- กรุณาเลือกห้อง --</option>
+                            <!-- Options injected by JS -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingDate">วันที่ / Date</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="timeSlot">ช่วงเวลา / Time Slot</label>
+                            <select id="timeSlot" required>
+                                <option value="">-- เลือกเวลา --</option>
+                                <option value="08:00-10:00">08:00 - 10:00 (เช้า)</option>
+                                <option value="10:00-12:00">10:00 - 12:00 (สาย)</option>
+                                <option value="13:00-15:00">13:00 - 15:00 (บ่าย)</option>
+                                <option value="15:00-17:00">15:00 - 17:00 (เย็น)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentId">รหัสนักศึกษา-พนักงาน / ID</label>
+                            <input type="text" id="studentId" placeholder="เช่น 66xxxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userName">ชื่อ-นามสกุล / Full Name</label>
+                            <input type="text" id="userName" placeholder="ชื่อของคุณ" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="purpose">วัตถุประสงค์การใช้งาน / Purpose</label>
+                        <textarea id="purpose" rows="3" placeholder="เช่น ทำโปรเจกต์, เรียนออนไลน์..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100" id="submitBtn">ยืนยันการจอง <i class="fa-solid fa-check-circle"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Modal for Success -->
+        <div id="successModal" class="modal">
+            <div class="modal-content glass-panel">
+                <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h2>จองสำเร็จ!</h2>
+                <p id="successMessage">รายละเอียดการจองของคุณถูกบันทึกเรียบร้อยแล้ว</p>
+                <button class="btn btn-secondary w-100" id="closeModalBtn" onclick="closeModal()">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 ระบบจองห้องคอมพิวเตอร์ ล้ำสมัยโดย Antigravity</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
